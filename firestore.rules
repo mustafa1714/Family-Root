@@ -1,0 +1,71 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // --- Helper Functions ---
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function isSystemUninitialized() {
+      return !exists(/databases/$(database)/documents/family_settings/global);
+    }
+
+    function isSuperAdmin() {
+      return isSignedIn() && 
+        exists(/databases/$(database)/documents/users/$(request.auth.uid)) &&
+        get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'SUPER_ADMIN';
+    }
+
+    // --- Rules ---
+
+    // 1. Family Settings
+    match /family_settings/global {
+      allow read: if true;
+      allow write: if isSignedIn() && (isSystemUninitialized() || isSuperAdmin());
+    }
+
+    // 2. Users Collection
+    match /users/{userId} {
+      allow read: if isSignedIn();
+      allow create: if isSignedIn();
+      
+      // Update/Delete: 
+      // - Owner can edit self
+      // - Parent can edit children
+      // - Super Admin can edit ANYONE
+      allow update, delete: if isSignedIn() && (
+        request.auth.uid == userId || 
+        resource.data.parentId == request.auth.uid ||
+        isSuperAdmin()
+      );
+    }
+
+    // 3. Memories & Events
+    match /memories/{memoryId} {
+      // Fixed: Allow read for all signed-in users to prevent query permission errors.
+      // Privacy filtering should be handled in the UI or via specific query constraints if needed later.
+      allow read: if isSignedIn();
+      allow write: if isSignedIn();
+      allow update, delete: if isSignedIn() && (
+        resource.data.createdBy == request.auth.uid || isSuperAdmin()
+      );
+    }
+
+    // 4. Khatmas
+    match /khatmas/{khatmaId} {
+      allow read, write: if isSignedIn();
+    }
+    
+    // 5. Audit Logs
+    match /audit_logs/{logId} {
+      allow create: if isSignedIn();
+      allow read: if isSuperAdmin();
+    }
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "name": "Family Roots (Shajaret Al-A'ila)",
+  "description": "A secure, centralized, and interactive web platform for extended family heritage, preserving history, organizing events, and tracking Quran Khatmas.",
+  "requestFramePermissions": [
+    "camera",
+    "microphone"
+  ]
+}

@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Family Roots - شجرة العائلة</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        darkMode: 'class',
+        theme: {
+          extend: {
+            colors: {
+              primary: {
+                50: '#f0f9ff',  // Keeping a very light tint for backgrounds
+                100: '#d1d8e0', // Twinkle Blue
+                200: '#a5b1c2', // Innuendo
+                300: '#778ca3', // Blue Grey
+                400: '#45aaf2', // High Blue
+                500: '#2d98da', // Boyzone
+                600: '#3867d6', // Royal Blue
+                700: '#4b7bec', // C64 Ntsc (Used as accent)
+                800: '#4b6584', // Blue Horizon
+                900: '#2d3436', // Dark contrast
+              },
+              gold: {
+                500: '#f7b731', // NYC Taxi
+                600: '#fa8231', // Benin Bronze
+              },
+              success: {
+                500: '#20bf6b', // Algal Fuel
+                600: '#26de81', // Reptile Green
+              },
+              danger: {
+                500: '#fc5c65', // Fusion Red
+                600: '#eb3b5a', // Desire
+              }
+            },
+            fontFamily: {
+              sans: ['Cairo', 'sans-serif'],
+            },
+            animation: {
+              'fade-in-up': 'fadeInUp 0.5s ease-out',
+            },
+            keyframes: {
+              fadeInUp: {
+                '0%': { opacity: '0', transform: 'translateY(10px)' },
+                '100%': { opacity: '1', transform: 'translateY(0)' },
+              }
+            }
+          },
+        },
+      }
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@200;400;600;700&display=swap" rel="stylesheet">
+    <style>
+      body {
+        font-family: 'Cairo', sans-serif;
+      }
+      /* Custom Scrollbar for better aesthetics */
+      ::-webkit-scrollbar {
+        width: 8px;
+        height: 8px;
+      }
+      ::-webkit-scrollbar-track {
+        background: transparent; 
+      }
+      ::-webkit-scrollbar-thumb {
+        background: #a5b1c2; /* Innuendo */
+        border-radius: 4px;
+      }
+      .dark ::-webkit-scrollbar-thumb {
+        background: #4b6584; /* Blue Horizon */
+      }
+      ::-webkit-scrollbar-thumb:hover {
+        background: #778ca3; /* Blue Grey */
+      }
+    </style>
+  <script type="importmap">
+{
+  "imports": {
+    "react-dom/": "https://esm.sh/react-dom@^19.2.3/",
+    "react/": "https://esm.sh/react@^19.2.3/",
+    "react": "https://esm.sh/react@^19.2.3",
+    "recharts": "https://esm.sh/recharts@^3.5.1",
+    "@emailjs/browser": "https://esm.sh/@emailjs/browser@4.1.0",
+    "firebase/app": "https://www.gstatic.com/firebasejs/11.0.1/firebase-app.js",
+    "firebase/auth": "https://www.gstatic.com/firebasejs/11.0.1/firebase-auth.js",
+    "firebase/firestore": "https://www.gstatic.com/firebasejs/11.0.1/firebase-firestore.js",
+    "firebase/functions": "https://www.gstatic.com/firebasejs/11.0.1/firebase-functions.js",
+    "firebase/storage": "https://www.gstatic.com/firebasejs/11.0.1/firebase-storage.js",
+    "firebase/": "https://esm.sh/firebase@^12.6.0/"
+  }
+}
+</script>
+<link rel="stylesheet" href="/index.css">
+</head>
+  <body class="bg-gray-50 text-gray-900 dark:bg-gray-900 dark:text-gray-100 transition-colors duration-200">
+    <div id="root"></div>
+  <script type="module" src="/index.tsx"></script>
+</body>
+</html>
